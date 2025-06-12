@@ -161,7 +161,8 @@ class DefaultEngine extends Contract
                 case 'title':
                     // if (strlen($query) < 4) {
                         $this->execute[] = "%" . $query . "%";
-                        $sql_criteria .= " b.title like ? ";
+                        $this->execute[] = "%" . $query . "%";
+                        $sql_criteria .= " (b.title like ? OR b.series_title like ?) ";
                         $title_buffer = '';
                     // } else {
                     //     if ($token['is_phrase'] ?? false) {
