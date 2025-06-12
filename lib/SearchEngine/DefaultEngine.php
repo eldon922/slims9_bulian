@@ -161,7 +161,8 @@ class DefaultEngine extends Contract
             switch ($field) {
                 case 'title':
                     $this->execute[] = "%" . $query . "%";
-                    $sql_criteria .= " b.title like ? ";
+                    $this->execute[] = "%" . $query . "%"; // it's not a duplicate mistake, it's required to bind the same value twice
+                    $sql_criteria .= " (b.title like ? OR b.series_title like ?) ";
                     $title_buffer = '';
                     break;
 
