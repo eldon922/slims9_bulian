@@ -608,6 +608,7 @@ if (!$in_pop_up) {
                         <option value="author"><?php echo __('Authors'); ?></option>
                         <option value="isbn"><?php echo __('ISBN/ISSN'); ?></option>
                         <option value="publisher"><?php echo __('Publisher'); ?></option>
+                        <option value="class"><?php echo __('Classification'); ?></option>
                     </select>
                     <input type="submit" id="doSearch" value="<?php echo __('Search'); ?>"
                            class="s-btn btn btn-default"/>
@@ -1300,7 +1301,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'history') {
     if (isset($_GET['keywords']) AND $_GET['keywords']) {
         $keywords = $dbs->escape_string(trim($_GET['keywords']));
         $keywords = preg_replace($stopwords, ' ', $keywords);
-        $searchable_fields = array('title', 'author', 'subject', 'isbn', 'publisher');
+        $searchable_fields = array('title', 'author', 'subject', 'isbn', 'publisher', 'class');
         if ($_GET['field'] != '0' AND in_array($_GET['field'], $searchable_fields)) {
             $field = $_GET['field'];
             $search_str = $field . '=' . $keywords;
